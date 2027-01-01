@@ -10,7 +10,7 @@ One project, `auth`, with two environments. They share no data or secrets.
 |---|---|---|
 | `auth` service | 1 replica, GHCR image by digest | 1 replica, same digest after approval |
 | `postgres` | own instance and volume | own instance and volume, scheduled backups |
-| URL | `auth-test.<domain>` | `auth.<domain>` |
+| URL | `https://auth-test.snip.games` | `https://auth.snip.games` |
 | Deployed by | every merge to `main` | manual approval |
 
 - **Source of truth:** `.railway/railway.ts`, applied by the pipeline with
@@ -18,6 +18,11 @@ One project, `auth`, with two environments. They share no data or secrets.
 - **Before each deploy:** run migrations, then sync `clients/`.
 - **Health check:** `/healthz`, which also checks the database.
 - **Database access:** private network only.
+- **DNS:** both hostnames are records under `snip.games`, pointing at the targets
+  Railway gives when each custom domain is added. Cookies stay on the auth hostname
+  and are not shared with other `snip.games` subdomains.
+- **Email sender:** `no-reply@mail.snip.games`. A separate subdomain keeps its DNS
+  records and sending reputation apart from any normal `snip.games` mail.
 - **Plan:** Hobby or higher. It costs $5 a month including $5 of usage; usage past
   that is billed. Two always-on services and two databases may exceed it, so check
   real usage after the first week and set a spending limit.
@@ -50,10 +55,10 @@ they never appear in this public repo.
 
 **Owner**
 
-1. Choose the domain.
+1. Have access to edit DNS for `snip.games`.
 2. Put the Railway workspace on the Hobby plan.
 3. Create the Google and Discord OAuth apps, one per environment.
-4. Create the Resend account and verify the domain.
+4. Create the Resend account and verify `mail.snip.games`.
 
 **Build**
 

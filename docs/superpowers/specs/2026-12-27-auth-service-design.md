@@ -27,10 +27,12 @@ needs production secrets.
 | Approach | Trade-off |
 |---|---|
 | **OpenID Connect provider (chosen)** | Works across any domains and with any OIDC library. Apps need a redirect flow and a registered client. |
-| Shared session cookie | Simplest, but every app must live under one parent domain. |
+| Shared session cookie | Simplest, and possible for apps under `snip.games`. But it excludes apps on other domains and on localhost, and sends the login cookie to every subdomain. |
 | Better Auth inside each app | No central service, but no shared login either. |
 
 ## How sign-in works
+
+The service lives at `https://auth.snip.games` (test: `https://auth-test.snip.games`).
 
 1. An app sends the browser to `/oauth2/authorize` (authorization code + PKCE).
 2. The auth service shows its login page, or continues if already signed in.
